@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexi - Sistema di Sicurezza</title>
+    <style>
+        /* Stile basato su nexi.it */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #0055a5 0%, #003366 100%);
+            color: white;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo span {
+            color: #00aaff;
+        }
+        
+        .nav {
+            display: flex;
+            gap: 30px;
+        }
+        
+        .nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav a:hover {
+            color: #00aaff;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+        
+        .alert-banner {
+            background: linear-gradient(135deg, #ff4444 0%, #cc0000 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            animation: pulse 2s infinite;
+            box-shadow: 0 5px 15px rgba(255, 68, 68, 0.3);
+        }
+        
+        @keyframes pulse {
+            0% { box-shadow: 0 5px 15px rgba(255, 68, 68, 0.3); }
+            50% { box-shadow: 0 5px 25px rgba(255, 68, 68, 0.6); }
+            100% { box-shadow: 0 5px 15px rgba(255, 68, 68, 0.3); }
+        }
+        
+        .alert-title {
+            font-size: 28px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .alert-icon {
+            font-size: 36px;
+            animation: blink 1s infinite;
+        }
+        
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        
+        .transaction-card {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+            border-left: 5px solid #ff4444;
+        }
+        
+        .transaction-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .transaction-id {
+            font-size: 18px;
+            color: #666;
+        }
+        
+        .status-badge {
+            background: #ff4444;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .detail-item {
+            padding: 15px;
+            background: #f9f9f9;
+            border-radius: 8px;
+        }
+        
+        .detail-label {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 5px;
+        }
+        
+        .detail-value {
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .amount {
+            font-size: 32px;
+            color: #ff4444;
+            font-weight: bold;
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        .timer-container {
+            background: #333;
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            margin: 30px 0;
+        }
+        
+        .timer-title {
+            font-size: 20px;
+            margin-bottom: 15px;
+            color: #ff4444;
+        }
+        
+        #countdown-timer {
+            font-size: 48px;
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+            letter-spacing: 3px;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+        
+        .btn {
+            padding: 18px 40px;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            min-width: 200px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #0055a5 0%, #003366 100%);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,85,165,0.3);
+        }
+        
+        .btn-secondary {
+            background: #f0f0f0;
+            color: #333;
+            border: 2px solid #ddd;
+        }
+        
+        .btn-secondary:hover {
+            background: #e0e0e0;
+        }
+        
+        .footer {
+            background: #333;
+            color: white;
+            padding: 30px 40px;
+            margin-top: 50px;
+            text-align: center;
+        }
+        
+        .disclaimer {
+            font-size: 12px;
+            color: #999;
+            margin-top: 20px;
+            line-height: 1.4;
+        }
+        
+        .update-notice {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            color: #856404;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            font-size: 14px;
+        }
+        
+        .last-update {
+            font-size: 14px;
+            color: #666;
+            text-align: right;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header basato su nexi.it -->
+    <header class="header">
+        <div class="logo">
+            NEXI<span>®</span>
+        </div>
+        <nav class="nav">
+            <a href="#">Home</a>
+            <a href="#">Servizi</a>
+            <a href="#">Sicurezza</a>
+            <a href="#">Assistenza</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <!-- Banner di allarme -->
+        <div class="alert-banner">
+            <div class="alert-title">
+                <span class="alert-icon">⚠️</span>
+                ALLARME SICUREZZA - TRANSAZIONE SOSPETTA
+            </div>
+            <p>Il nostro sistema ha rilevato un'operazione insolita sul tuo conto. È richiesta una verifica immediata.</p>
+        </div>
+
+        <!-- Card transazione -->
+        <div class="transaction-card">
+            <div class="transaction-header">
+                <div>
+                    <h2>Transazione Non Autorizzata</h2>
+                    <div class="transaction-id">Riferimento: NEXI-ALERT-7842-2024</div>
+                </div>
+                <div class="status-badge">DA CONFERMARE</div>
+            </div>
+
+            <div class="amount">€ 2.850,00</div>
+
+            <div class="details-grid">
+                <div class="detail-item">
+                    <div class="detail-label">Data e Ora Operazione</div>
+                    <div class="detail-value" id="transaction-time">Caricamento...</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Beneficiario</div>
+                    <div class="detail-value">CRYPTO TRADING SOLUTIONS LTD</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">IBAN Destinazione</div>
+                    <div class="detail-value">GB29 NWBK 6016 1331 9268 19</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Causale</div>
+                    <div class="detail-value">Investimento Crypto Asset</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Dispositivo Origine</div>
+                    <div class="detail-value">iPhone 13 Pro (iOS 17.4.1)</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Località</div>
+                    <div class="detail-value">Amsterdam, NL (IP: 85.159.217.42)</div>
+                </div>
+            </div>
+
+            <!-- Timer countdown -->
+            <div class="timer-container">
+                <div class="timer-title">TEMPO RIMANENTE PER LA CONFERMA</div>
+                <div id="countdown-timer">10:00</div>
+                <p>Dopo questo tempo, la transazione verrà elaborata automaticamente</p>
+            </div>
+
+            <!-- Nota aggiornamenti -->
+            <div class="update-notice">
+                <strong>⚠️ ATTENZIONE:</strong> Questo avviso si aggiorna automaticamente ogni 30 secondi. 
+                Se non hai autorizzato questa operazione, agisci immediatamente.
+            </div>
+
+            <div class="last-update">
+                Ultimo aggiornamento: <span id="last-update">--:--:--</span>
+            </div>
+        </div>
+
+        <!-- Bottoni azione -->
+        <div class="action-buttons">
+            <button class="btn btn-primary" onclick="verifyTransaction()">
+                ✅ VERIFICA TRANSAZIONE
+            </button>
+            <button class="btn btn-secondary" onclick="blockTransaction()">
+                🚫 BLOCCA OPERAZIONE
+            </button>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>NEXI S.p.A. - Capitale Sociale € 1.000.000.000 i.v. - P.IVA 00943901008</p>
+        <p>Servizio Clienti: 800 123 456 (gratuito) | Assistenza Tecnica: 02 12345678</p>
+        <div class="disclaimer">
+            Questo è un messaggio di sicurezza automatizzato del sistema Nexi. 
+            Non rispondere a questa email. Se ritieni di aver ricevuto questo messaggio per errore, 
+            contatta immediatamente il nostro servizio clienti.
+            <br><br>
+            © 2024 Nexi S.p.A. - Tutti i diritti riservati.
+        </div>
+    </footer>
+
+    <script>
+        // Imposta l'orario della transazione (10 minuti fa)
+        function setTransactionTime() {
+            const now = new Date();
+            const transactionTime = new Date(now.getTime() - 10 * 60000); // 10 minuti fa
+            
+            const options = { 
+                weekday: 'long', 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric',
+                hour: '2-digit', 
+                minute: '2-digit',
+                second: '2-digit',
+                timeZone: 'Europe/Rome'
+            };
+            
+            document.getElementById('transaction-time').textContent = 
+                transactionTime.toLocaleDateString('it-IT', options);
+            
+            updateLastUpdate();
+        }
+
+        // Timer countdown
+        function startCountdown() {
+            let minutes = 10;
+            let seconds = 0;
+            
+            const timerElement = document.getElementById('countdown-timer');
+            
+            const countdown = setInterval(() => {
+                if (seconds === 0) {
+                    if (minutes === 0) {
+                        clearInterval(countdown);
+                        timerElement.innerHTML = '<span style="color:#ff4444">SCADUTO</span>';
+                        return;
+                    }
+                    minutes--;
+                    seconds = 59;
+                } else {
+                    seconds--;
+                }
+                
+                timerElement.textContent = 
+                    `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                
+                // Ogni 30 secondi, aggiorna l'ultimo update time
+                if (seconds % 30 === 0) {
+                    updateLastUpdate();
+                }
+                
+            }, 1000);
+        }
+
+        // Aggiorna l'ultimo update time
+        function updateLastUpdate() {
+            const now = new Date();
+            const timeString = now.toLocaleTimeString('it-IT');
+            document.getElementById('last-update').textContent = timeString;
+        }
+
+        // Simula aggiornamento dati ogni 30 secondi
+        function simulateDataUpdates() {
+            setInterval(() => {
+                // Cambia casualmente alcuni dettagli per simulare aggiornamento
+                const details = [
+                    "iPhone 13 Pro (iOS 17.4.1)",
+                    "iPhone 13 Pro (iOS 17.4.1) - Connessione 4G",
+                    "iPhone 13 Pro (iOS 17.4.1) - Rete Wi-Fi pubblica",
+                    "Dispositivo mobile non identificato"
+                ];
+                
+                const locations = [
+                    "Amsterdam, NL (IP: 85.159.217.42)",
+                    "Rotterdam, NL (IP: 85.159.218.156)",
+                    "Utrecht, NL (IP: 85.159.219.87)",
+                    "Paesi Bassi (IP proxy rilevato)"
+                ];
+                
+                const detailItems = document.querySelectorAll('.detail-item');
+                if (detailItems.length >= 6) {
+                    // Aggiorna dispositivo (5° elemento)
+                    detailItems[4].querySelector('.detail-value').textContent = 
+                        details[Math.floor(Math.random() * details.length)];
+                    
+                    // Aggiorna località (6° elemento)
+                    detailItems[5].querySelector('.detail-value').textContent = 
+                        locations[Math.floor(Math.random() * locations.length)];
+                    
+                    updateLastUpdate();
+                }
+            }, 30000); // Ogni 30 secondi
+        }
+
+        // Funzioni bottoni
+        function verifyTransaction() {
+            alert("Verifica in corso...\n\nVerrai reindirizzato alla pagina di autenticazione sicura.\n\n⚠️ Non condividere codici OTP o password con nessuno.");
+            // Qui andrebbe il reindirizzamento alla pagina di phishing
+        }
+
+        function blockTransaction() {
+            alert("Richiesta di blocco inviata.\n\nUn nostro operatore ti contatterà entro 5 minuti al numero registrato.\n\nAssicurati di essere raggiungibile.");
+            // Qui andrebbe la logica per catturare il numero
+        }
+
+        // Inizializzazione
+        window.onload = function() {
+            setTransactionTime();
+            startCountdown();
+            simulateDataUpdates();
+            
+            // Aggiungi effetto di caricamento iniziale
+            setTimeout(() => {
+                document.querySelector('.alert-banner').style.animation = 'pulse 2s infinite';
+            }, 500);
+        };
+    </script>
+</body>
+</html>
+```
